@@ -25,7 +25,8 @@ public class CUONEDRIVER extends LinearOpMode {
         DcMotor rightDrive = hardwareMap.get(DcMotor.class, "rightDrive");
         DcMotor intakeMotor = hardwareMap.get(DcMotor.class, "intake");
         DcMotor flywheel = hardwareMap.get(DcMotor.class, "flywheel");
-        Servo crServo = hardwareMap.get(Servo.class, "feeder");
+        CRServo crServo = hardwareMap.get(CRServo.class, "feeder");
+        CRServo pollenpusher = hardwareMap.get(CRServo.class, "pollenpusher');
 
         // Drive setup (both REVERSE as tuned on your robot)
         leftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -48,9 +49,13 @@ public class CUONEDRIVER extends LinearOpMode {
 
         telemetry.addData("Status", "Ready");
         telemetry.update();
+
+        // Pollen Pusher setup
+        
         waitForStart();
 
         crServo.setPosition(0.0);
+        pollen
 
         double intakePower = 0.0;
         boolean pulseActive = false;
@@ -125,6 +130,13 @@ public class CUONEDRIVER extends LinearOpMode {
             telemetry.addData("Intake", intakePower);
             telemetry.addData("Feeding", pulseActive);
             telemetry.update();
+
+
+            // 6. Pollen Pusher
+
+            pollerpusher.setPower(gamepad2.left_stick_y);
+            
+            
         }
 
         // Stop everything
