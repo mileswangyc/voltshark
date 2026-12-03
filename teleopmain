@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "TeleOp: Split Controller (1 Drive, 2 Mechanisms)")
+@TeleOp(name = " teleopmain"
 public class SplitControllerTeleOp extends LinearOpMode {
 
     // Pollen pusher servo positions (tune these on your robot)
